@@ -1,5 +1,8 @@
-# NPM_Project_UAS
+## Panduan Instalasi & Menjalankan Proyek
 
+```bash
+
+# NPM_Project_UAS
 Jalankan perintah ini di terminal VS Code pada folder proyek
 
 # Clone repository
