@@ -14,19 +14,16 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        // Menghubungkan komponen XML
         val edtEmail = findViewById<EditText>(R.id.edtEmail)
         val edtPassword = findViewById<EditText>(R.id.edtPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val txtRegister = findViewById<TextView>(R.id.txtRegister)
 
-        // Mengambil data akun yang sudah didaftarkan
         val sharedPreferences = getSharedPreferences(
             "SoundWavePrefs",
             MODE_PRIVATE
         )
 
-        // Tombol Login
         btnLogin.setOnClickListener {
 
             val email = edtEmail.text.toString().trim()
@@ -46,7 +43,6 @@ class LoginActivity : AppCompatActivity() {
 
                 else -> {
 
-                    // Mengambil email dan password tersimpan
                     val savedEmail = sharedPreferences.getString(
                         "email", ""
                     )
@@ -55,7 +51,6 @@ class LoginActivity : AppCompatActivity() {
                         "password", ""
                     )
 
-                    // Memeriksa kecocokan akun
                     if (
                         !savedEmail.isNullOrEmpty() &&
                         email.equals(savedEmail, ignoreCase = true) &&
@@ -68,7 +63,6 @@ class LoginActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        // Masuk ke halaman Home
                         val intent = Intent(
                             this,
                             HomeActivity::class.java
@@ -78,7 +72,6 @@ class LoginActivity : AppCompatActivity() {
                         finish()
 
                     } else {
-
                         Toast.makeText(
                             this,
                             "Email atau password salah!",
@@ -89,14 +82,12 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        // Tombol menuju Register
         txtRegister.setOnClickListener {
 
             val intent = Intent(
                 this,
                 RegisterActivity::class.java
             )
-
             startActivity(intent)
         }
     }
