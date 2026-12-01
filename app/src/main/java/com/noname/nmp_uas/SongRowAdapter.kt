@@ -1,11 +1,13 @@
 package com.noname.nmp_uas
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.squareup.picasso.Picasso
 
 class SongRowAdapter(
     private var songs: ArrayList<Song>,
@@ -13,7 +15,7 @@ class SongRowAdapter(
 ) : RecyclerView.Adapter<SongRowAdapter.SongRowViewHolder>() {
 
     class SongRowViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtCover: TextView = view.findViewById(R.id.txtRowCover)
+        val imgCover: ImageView = view.findViewById(R.id.txtRowCover)
         val txtTitle: TextView = view.findViewById(R.id.txtRowTitle)
         val txtSubtitle: TextView = view.findViewById(R.id.txtRowSubtitle)
         val txtLike: TextView = view.findViewById(R.id.txtRowLike)
@@ -34,7 +36,12 @@ class SongRowAdapter(
     override fun onBindViewHolder(holder: SongRowViewHolder, position: Int) {
         val song = songs[position]
         val context = holder.itemView.context
-        holder.txtCover.setBackgroundColor(HomeData.coverColor(song.id))
+
+        holder.imgCover.setBackgroundColor(HomeData.coverColor(song.id))
+        if (song.imageUrl.isNotEmpty()) {
+            Picasso.get().load(song.imageUrl).into(holder.imgCover)
+        }
+
         holder.txtTitle.text = song.title
         holder.txtSubtitle.text = "${song.artist} • ${HomeData.genreOf(song)} • ${song.duration}"
         showLike(holder, LibraryStore.isLiked(context, song.id))
@@ -45,11 +52,9 @@ class SongRowAdapter(
         }
         holder.txtAdd.setOnClickListener { showAddToPlaylistDialog(context, song) }
         holder.itemView.setOnClickListener {
-            Toast.makeText(
-                context,
-                context.getString(R.string.home_playing, song.title, song.artist),
-                Toast.LENGTH_SHORT
-            ).show()
+            PlayerStore.play(song)
+            val intent = Intent(context, NowPlayingActivity::class.java)
+            context.startActivity(intent)
         }
     }
 

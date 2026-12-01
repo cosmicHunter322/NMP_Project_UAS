@@ -17,14 +17,12 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
+        <ImageView
             android:id="@+id/txtAlbumCover"
             android:layout_width="match_parent"
             android:layout_height="170dp"
-            android:gravity="center"
-            android:text="♪"
-            android:textColor="#FFFFFF"
-            android:textSize="56sp" />
+            android:scaleType="centerCrop"
+            android:contentDescription="Album cover" />
 
         <LinearLayout
             android:layout_width="match_parent"

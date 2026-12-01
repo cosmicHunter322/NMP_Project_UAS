@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sw_bg"
+    android:padding="20dp">
+
+    <ImageButton
+        android:id="@+id/btnClosePlayer"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/player_close_desc"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/sw_text" />
+
+    <TextView
+        android:id="@+id/txtPlayerHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/player_now_playing"
+        android:textColor="@color/sw_text"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/btnClosePlayer"
+        app:layout_constraintEnd_toStartOf="@+id/btnShareSong"
+        app:layout_constraintStart_toEndOf="@+id/btnClosePlayer"
+        app:layout_constraintTop_toTopOf="@+id/btnClosePlayer" />
+
+    <ImageButton
+        android:id="@+id/btnShareSong"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/profile_share_desc"
+        android:src="@drawable/ic_share"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/sw_text" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPlayerCover"
+        android:layout_width="0dp"
+        android:layout_height="260dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="16dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnClosePlayer"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/txtPlayerCover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#1DB954"
+            android:gravity="center"
+            android:text="♫"
+            android:textColor="#FFFFFF"
+            android:textSize="96sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/txtPlayerTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Song Title"
+        android:textColor="@color/sw_text"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/txtPlayerLike"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cardPlayerCover" />
+
+    <TextView
+        android:id="@+id/txtPlayerArtist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Artist • Album"
+        android:textColor="@color/sw_text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@+id/txtPlayerLike"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtPlayerTitle" />
+
+    <TextView
+        android:id="@+id/txtPlayerLike"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="♡"
+        android:textColor="@color/sw_text"
+        android:textSize="26sp"
+        app:layout_constraintBottom_toBottomOf="@+id/txtPlayerArtist"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/txtPlayerTitle" />
+
+    <SeekBar
+        android:id="@+id/seekBarPlayer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#1DB954"
+        android:thumbTint="#1DB954"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtPlayerArtist" />
+
+    <TextView
+        android:id="@+id/txtCurrentTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00"
+        android:textColor="@color/sw_text_secondary"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@+id/seekBarPlayer"
+        app:layout_constraintTop_toBottomOf="@+id/seekBarPlayer" />
+
+    <TextView
+        android:id="@+id/txtTotalTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="03:30"
+        android:textColor="@color/sw_text_secondary"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@+id/seekBarPlayer"
+        app:layout_constraintTop_toBottomOf="@+id/seekBarPlayer" />
+
+    <ImageButton
+        android:id="@+id/btnPrevSong"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginEnd="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/player_prev_desc"
+        android:src="@drawable/ic_skip_previous"
+        app:layout_constraintBottom_toBottomOf="@+id/cardPlayPause"
+        app:layout_constraintEnd_toStartOf="@+id/cardPlayPause"
+        app:layout_constraintTop_toTopOf="@+id/cardPlayPause"
+        app:tint="@color/sw_text" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPlayPause"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_marginTop="28dp"
+        app:cardBackgroundColor="#1DB954"
+        app:cardCornerRadius="34dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtCurrentTime"
+        app:strokeWidth="0dp">
+
+        <ImageButton
+            android:id="@+id/btnPlayPause"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/player_play_desc"
+            android:src="@drawable/ic_pause"
+            app:tint="#101010" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <ImageButton
+        android:id="@+id/btnNextSong"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/player_next_desc"
+        android:src="@drawable/ic_skip_next"
+        app:layout_constraintBottom_toBottomOf="@+id/cardPlayPause"
+        app:layout_constraintStart_toEndOf="@+id/cardPlayPause"
+        app:layout_constraintTop_toTopOf="@+id/cardPlayPause"
+        app:tint="@color/sw_text" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

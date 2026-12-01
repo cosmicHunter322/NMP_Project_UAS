@@ -3,8 +3,10 @@ package com.noname.nmp_uas
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.squareup.picasso.Picasso
 
 class SongAdapter(
     private val songs: ArrayList<Song>,
@@ -12,7 +14,7 @@ class SongAdapter(
 ) : RecyclerView.Adapter<SongAdapter.SongViewHolder>() {
 
     class SongViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtCover: TextView = view.findViewById(R.id.txtSongCover)
+        val imgCover: ImageView = view.findViewById(R.id.txtSongCover)
         val txtLike: TextView = view.findViewById(R.id.txtSongLike)
         val txtTitle: TextView = view.findViewById(R.id.txtSongTitle)
         val txtArtist: TextView = view.findViewById(R.id.txtSongArtist)
@@ -28,7 +30,12 @@ class SongAdapter(
     override fun onBindViewHolder(holder: SongViewHolder, position: Int) {
         val song = songs[position]
         val context = holder.itemView.context
-        holder.txtCover.setBackgroundColor(HomeData.coverColor(song.id))
+
+        holder.imgCover.setBackgroundColor(HomeData.coverColor(song.id))
+        if (song.imageUrl.isNotEmpty()) {
+            Picasso.get().load(song.imageUrl).into(holder.imgCover)
+        }
+
         holder.txtTitle.text = song.title
         holder.txtArtist.text = song.artist
         holder.txtDuration.text = song.duration

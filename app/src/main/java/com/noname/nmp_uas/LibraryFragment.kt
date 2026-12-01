@@ -47,7 +47,12 @@ class LibraryFragment : Fragment() {
 
         recPlaylists.layoutManager = LinearLayoutManager(requireContext())
         recPlaylists.isNestedScrollingEnabled = false
-        playlistAdapter = PlaylistAdapter(ArrayList()) { playlist -> showPlaylistDetail(playlist) }
+        playlistAdapter = PlaylistAdapter(ArrayList()) { playlist ->
+            val intent = android.content.Intent(requireContext(), PlaylistDetailActivity::class.java)
+            intent.putExtra(PlaylistDetailActivity.EXTRA_TYPE, PlaylistDetailActivity.TYPE_PLAYLIST)
+            intent.putExtra(PlaylistDetailActivity.EXTRA_ITEM_ID, playlist.id)
+            startActivity(intent)
+        }
         recPlaylists.adapter = playlistAdapter
 
         btnNewPlaylist.setOnClickListener { showCreatePlaylistDialog() }
@@ -114,4 +119,10 @@ class LibraryFragment : Fragment() {
         builder.setNegativeButton("Batal", null)
         builder.show()
     }
+
+    override fun onResume() {
+        super.onResume()
+        refresh()
+    }
+
 }

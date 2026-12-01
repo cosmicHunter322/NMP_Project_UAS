@@ -1,3 +1,69 @@
 <resources>
     <string name="app_name">NMP_UAS</string>
+
+    <string name="home_title_songs">Popular Songs</string>
+    <string name="home_sub_songs">Trending tracks for you</string>
+    <string name="home_title_albums">Featured Albums</string>
+    <string name="home_sub_albums">Top releases this week</string>
+    <string name="home_songs_count">%1$d songs</string>
+
+    <string name="search_hint">Search songs, artists, or albums...</string>
+    <string name="search_genre_title">Browse Genres</string>
+    <string name="search_result_count">%1$d results found</string>
+    <string name="search_empty">No matching songs found</string>
+
+    <string name="library_liked_title">Liked Songs</string>
+    <string name="library_liked_empty">You haven\'t liked any songs yet</string>
+    <string name="library_playlist_title">Your Playlists</string>
+    <string name="library_new_playlist">+ New Playlist</string>
+    <string name="library_playlist_empty">No playlists created yet</string>
+    <string name="library_playlist_name_hint">Enter playlist name</string>
+    <string name="library_name_required">Playlist name is required</string>
+    <string name="library_playlist_empty_songs">This playlist has no songs yet</string>
+    <string name="library_delete_confirm">Delete this playlist?</string>
+    <string name="library_need_playlist">Please create a playlist first</string>
+    <string name="library_add_to_playlist">Add to Playlist</string>
+    <string name="library_added">Added to playlist</string>
+    <string name="library_already">Song is already in this playlist</string>
+
+    <string name="nav_profile">Profile</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_public_playlists">Public Playlists</string>
+    <string name="profile_empty_playlist">Belum ada playlist publik</string>
+    <string name="profile_share_desc">Bagikan Profil</string>
+    <string name="profile_settings_desc">Pengaturan</string>
+    <string name="profile_avatar_desc">Foto Profil</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_back_desc">Kembali</string>
+    <string name="settings_appearance">Tampilan Tema</string>
+    <string name="settings_dark_mode">Mode Gelap (Hitam - Hijau)</string>
+    <string name="settings_dark_mode_desc">Matikan untuk beralih ke mode terang (Putih - Hijau)</string>
+    <string name="settings_audio_quality">Kualitas Streaming Audio</string>
+    <string name="settings_data_saver">Penghemat Data</string>
+    <string name="settings_chk_stream">Hemat kuota saat streaming seluler</string>
+    <string name="settings_chk_notif">Notifikasi rilis lagu baru</string>
+    <string name="settings_language">Bahasa Aplikasi</string>
+    <string name="settings_lang_id">Bahasa Indonesia</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_save">Simpan Pengaturan</string>
+    <string name="settings_logout">Log Out</string>
+
+    <string name="artist_follow">Follow</string>
+    <string name="artist_following">Following</string>
+    <string name="artist_popular_songs">Popular Songs</string>
+    <string name="artist_empty_songs">Belum ada lagu untuk artis ini</string>
+    <string name="artist_cover_desc">Foto Artis</string>
+
+    <string name="playlist_detail_songs">Daftar Lagu</string>
+    <string name="playlist_detail_empty">Belum ada lagu di dalam daftar ini</string>
+    <string name="playlist_detail_delete">Hapus Playlist</string>
+    <string name="playlist_detail_share">Bagikan</string>
+
+    <string name="player_now_playing">Now Playing</string>
+    <string name="player_play_desc">Play or Pause</string>
+    <string name="player_prev_desc">Previous Song</string>
+    <string name="player_next_desc">Next Song</string>
+    <string name="player_close_desc">Tutup Player</string>
 </resources>

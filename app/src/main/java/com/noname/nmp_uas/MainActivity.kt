@@ -15,6 +15,18 @@ class MainActivity : AppCompatActivity() {
         val btnGetStarted =
             findViewById<Button>(R.id.btnGetStarted)
 
+        val prefs = getSharedPreferences("SoundWavePrefs", MODE_PRIVATE)
+        val isDark = prefs.getBoolean("dark_mode", true)
+        if (isDark) {
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+            )
+        } else {
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
+
         btnGetStarted.setOnClickListener {
 
             val intent = Intent(

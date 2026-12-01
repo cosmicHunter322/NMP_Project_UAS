@@ -1,3 +1,4 @@
+
 package com.noname.nmp_uas
 
 import android.content.Intent
@@ -7,6 +8,13 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+
+import com.android.volley.Request
+import com.android.volley.DefaultRetryPolicy
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+
+import org.json.JSONObject
 
 class LoginActivity : AppCompatActivity() {
 
@@ -19,10 +27,8 @@ class LoginActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val txtRegister = findViewById<TextView>(R.id.txtRegister)
 
-        val sharedPreferences = getSharedPreferences(
-            "SoundWavePrefs",
-            MODE_PRIVATE
-        )
+        val sharedPreferences =
+            getSharedPreferences("SoundWavePrefs", MODE_PRIVATE)
 
         btnLogin.setOnClickListener {
 
@@ -30,7 +36,6 @@ class LoginActivity : AppCompatActivity() {
             val password = edtPassword.text.toString()
 
             when {
-
                 email.isEmpty() -> {
                     edtEmail.error = "Email harus diisi"
                     edtEmail.requestFocus()
@@ -43,52 +48,111 @@ class LoginActivity : AppCompatActivity() {
 
                 else -> {
 
-                    val savedEmail = sharedPreferences.getString(
-                        "email", ""
-                    )
+                    // URL API XAMPP untuk Android Emulator
+                    val url =
+                        "http://10.0.2.2/UAS_music/login.php"
 
-                    val savedPassword = sharedPreferences.getString(
-                        "password", ""
-                    )
+                    val queue = Volley.newRequestQueue(this)
 
-                    if (
-                        !savedEmail.isNullOrEmpty() &&
-                        email.equals(savedEmail, ignoreCase = true) &&
-                        password == savedPassword
+                    val stringRequest = object : StringRequest(
+                        Request.Method.POST,
+                        url,
+
+                        { response ->
+
+                            try {
+                                val obj = JSONObject(response.trim())
+
+                                if (obj.optString("result") == "SUCCESS") {
+
+                                    val data = obj.getJSONObject("data")
+
+                                    sharedPreferences.edit()
+                                        .putInt("user_id", data.getInt("id"))
+                                        .putString("name", data.getString("name"))
+                                        .putString("email", data.getString("email"))
+                                        .putString("bio", data.optString("bio", ""))
+                                        .putBoolean("is_logged_in", true)
+                                        .apply()
+
+                                    Toast.makeText(
+                                        this,
+                                        "Login berhasil!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    startActivity(
+                                        Intent(this, HomeActivity::class.java)
+                                    )
+
+                                    finish()
+
+                                } else {
+
+                                    Toast.makeText(
+                                        this,
+                                        obj.optString(
+                                            "message",
+                                            "Login gagal"
+                                        ),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+
+                            } catch (e: Exception) {
+
+                                Toast.makeText(
+                                    this,
+                                    "Error JSON: ${e.message}\n$response",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        },
+
+                        { error ->
+
+                            val statusCode =
+                                error.networkResponse?.statusCode
+
+                            val detail =
+                                error.message ?: error.toString()
+
+                            Toast.makeText(
+                                this,
+                                "Koneksi gagal ($statusCode): $detail",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+
                     ) {
 
-                        Toast.makeText(
-                            this,
-                            "Login berhasil!",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        override fun getParams(): MutableMap<String, String> {
 
-                        val intent = Intent(
-                            this,
-                            HomeActivity::class.java
-                        )
+                            val params = HashMap<String, String>()
 
-                        startActivity(intent)
-                        finish()
+                            params["email"] = email
+                            params["password"] = password
 
-                    } else {
-                        Toast.makeText(
-                            this,
-                            "Email atau password salah!",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                            return params
+                        }
                     }
+
+                    // Pengaturan timeout Volley
+                    stringRequest.retryPolicy = DefaultRetryPolicy(
+                        15000,
+                        DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                        DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+                    )
+
+                    queue.add(stringRequest)
                 }
             }
         }
 
         txtRegister.setOnClickListener {
-
-            val intent = Intent(
-                this,
-                RegisterActivity::class.java
+            startActivity(
+                Intent(this, RegisterActivity::class.java)
             )
-            startActivity(intent)
         }
     }
 }

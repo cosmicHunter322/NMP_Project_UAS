@@ -3,8 +3,10 @@ package com.noname.nmp_uas
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.squareup.picasso.Picasso
 
 class AlbumAdapter(
     private val albums: ArrayList<Album>,
@@ -12,7 +14,7 @@ class AlbumAdapter(
 ) : RecyclerView.Adapter<AlbumAdapter.AlbumViewHolder>() {
 
     class AlbumViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtCover: TextView = view.findViewById(R.id.txtAlbumCover)
+        val imgCover: ImageView = view.findViewById(R.id.txtAlbumCover)
         val txtTitle: TextView = view.findViewById(R.id.txtAlbumTitle)
         val txtArtist: TextView = view.findViewById(R.id.txtAlbumArtist)
         val txtInfo: TextView = view.findViewById(R.id.txtAlbumInfo)
@@ -27,11 +29,15 @@ class AlbumAdapter(
     override fun onBindViewHolder(holder: AlbumViewHolder, position: Int) {
         val album = albums[position]
         val context = holder.itemView.context
-        holder.txtCover.setBackgroundColor(HomeData.coverColor(album.id + 2))
+
+        holder.imgCover.setBackgroundColor(HomeData.coverColor(album.id + 2))
+        if (album.imageUrl.isNotEmpty()) {
+            Picasso.get().load(album.imageUrl).into(holder.imgCover)
+        }
+
         holder.txtTitle.text = album.title
-        holder.txtArtist.text = album.artist
-        holder.txtInfo.text = "${album.year} • " +
-                context.getString(R.string.home_songs_count, album.songs.size)
+        holder.txtArtist.text = if (album.artist.isNotEmpty()) album.artist else album.subtitle
+        holder.txtInfo.text = context.getString(R.string.home_songs_count, album.songs.size)
         holder.itemView.setOnClickListener { onClick(album) }
     }
 
