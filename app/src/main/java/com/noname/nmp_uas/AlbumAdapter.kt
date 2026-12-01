@@ -31,13 +31,21 @@ class AlbumAdapter(
         val context = holder.itemView.context
 
         holder.imgCover.setBackgroundColor(HomeData.coverColor(album.id + 2))
-        if (album.imageUrl.isNotEmpty()) {
-            Picasso.get().load(album.imageUrl).into(holder.imgCover)
+
+        val imageUrl = album.imageUrl.orEmpty()
+        if (imageUrl.isNotEmpty()) {
+            Picasso.get().load(imageUrl).into(holder.imgCover)
         }
 
-        holder.txtTitle.text = album.title
-        holder.txtArtist.text = if (album.artist.isNotEmpty()) album.artist else album.subtitle
-        holder.txtInfo.text = context.getString(R.string.home_songs_count, album.songs.size)
+        holder.txtTitle.text = album.title.orEmpty()
+
+        val artist = album.artist.orEmpty()
+        val subtitle = album.subtitle.orEmpty()
+        holder.txtArtist.text = if (artist.isNotEmpty()) artist else subtitle
+
+        val songCount = album.songs?.size ?: 0
+        holder.txtInfo.text = context.getString(R.string.home_songs_count, songCount)
+
         holder.itemView.setOnClickListener { onClick(album) }
     }
 

@@ -31,7 +31,7 @@ class ArtistDetailActivity : AppCompatActivity() {
     private lateinit var btnFollow: Button
     private lateinit var songAdapter: SongRowAdapter
 
-    private val baseUrl = "http://10.0.2.2/UAS_music/"
+    private val baseUrl = "http://10.5.51.254/UAS_music/"
     private var artistName = ""
     private var isFollowing = false
 

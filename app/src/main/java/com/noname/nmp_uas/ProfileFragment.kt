@@ -34,7 +34,7 @@ class ProfileFragment : Fragment() {
     private lateinit var imgAvatar: ImageView
     private lateinit var playlistAdapter: PlaylistAdapter
 
-    private val baseUrl = "http://10.0.2.2/UAS_music/"
+    private val baseUrl = "http://10.5.51.254/UAS_music/"
     private var currentName = ""
     private var currentBio = ""
     private var currentEmail = ""

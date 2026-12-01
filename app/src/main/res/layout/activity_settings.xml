@@ -90,7 +90,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardAudioData"
+            android:id="@+id/cardCatalogDisplay"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -113,13 +113,13 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/settings_audio_quality"
+                    android:text="Urutan Daftar Lagu"
                     android:textColor="#1DB954"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <Spinner
-                    android:id="@+id/spinnerAudioQuality"
+                    android:id="@+id/spinnerSongSort"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="6dp" />
@@ -128,79 +128,27 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="@string/settings_data_saver"
+                    android:text="Tampilan Detail"
                     android:textColor="#1DB954"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <CheckBox
-                    android:id="@+id/chkDataSaver"
+                    android:id="@+id/chkShowSongDetail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/settings_chk_stream"
+                    android:checked="true"
+                    android:text="Tampilkan detail lagu"
                     android:textColor="@color/sw_text" />
 
                 <CheckBox
-                    android:id="@+id/chkNotification"
+                    android:id="@+id/chkShowPlaylistDetail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/settings_chk_notif"
+                    android:checked="true"
+                    android:text="Tampilkan detail playlist"
                     android:textColor="@color/sw_text" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardLanguage"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="14dp"
-            android:layout_marginEnd="16dp"
-            app:cardBackgroundColor="@color/sw_card"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardAudioData"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_language"
-                    android:textColor="#1DB954"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <RadioGroup
-                    android:id="@+id/radioGroupLanguage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:orientation="vertical">
-
-                    <RadioButton
-                        android:id="@+id/rbIndonesian"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/settings_lang_id"
-                        android:textColor="@color/sw_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbEnglish"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_lang_en"
-                        android:textColor="@color/sw_text" />
-                </RadioGroup>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -218,7 +166,24 @@
             app:cornerRadius="26dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardLanguage" />
+            app:layout_constraintTop_toBottomOf="@+id/cardCatalogDisplay" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetSettings"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            android:text="Reset Pengaturan"
+            android:textColor="@color/sw_text"
+            app:cornerRadius="26dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnSaveSettings"
+            app:strokeColor="@color/sw_text_secondary"
+            app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogoutSettings"
@@ -233,7 +198,7 @@
             app:cornerRadius="26dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnSaveSettings"
+            app:layout_constraintTop_toBottomOf="@+id/btnResetSettings"
             app:strokeColor="#1DB954"
             app:strokeWidth="1.5dp" />
 

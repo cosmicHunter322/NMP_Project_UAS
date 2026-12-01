@@ -11,7 +11,7 @@ import kotlin.random.Random
 
 object HomeData {
 
-    const val BASE_URL = "http://10.0.2.2/UAS_music/"
+    const val BASE_URL = "http://10.5.51.254/UAS_music/"
     const val ALL_GENRES = "Semua"
 
     val albums: ArrayList<Album> = arrayListOf()
