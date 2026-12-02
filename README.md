@@ -1,14 +1,14 @@
 ## Penggunaan ai
 
 Tools ai yang digunakan adalah 
-1.Gemini
-2.Chat gpt
+1. Gemini
+2. Chat gpt
 
 bagian yang dibantu oleh ai:
-1.konsultasi alur fitur aplikasi, dan kesesuaian dengan kriteria projek
-2.membantu penataan ui 
-3.menemani debugging minor dan major sampai begadang
-4.membantu peyesuaian sql scipt
+1. konsultasi alur fitur aplikasi, dan kesesuaian dengan kriteria projek
+2. membantu penataan ui 
+3. menemani debugging minor dan major sampai begadang
+4. membantu peyesuaian sql scipt
 
 note:
 url database harus disesuikan apabila alamat ip server berubah atau perangkat berada di jarigan yang berbeda
