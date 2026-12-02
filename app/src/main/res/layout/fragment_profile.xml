@@ -38,19 +38,6 @@
             app:layout_constraintTop_toTopOf="@+id/txtHeaderProfile"
             app:tint="@color/sw_text" />
 
-        <ImageButton
-            android:id="@+id/btnShareProfile"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/profile_share_desc"
-            android:src="@drawable/ic_share"
-            app:layout_constraintBottom_toBottomOf="@+id/btnSettings"
-            app:layout_constraintEnd_toStartOf="@+id/btnSettings"
-            app:layout_constraintTop_toTopOf="@+id/btnSettings"
-            app:tint="@color/sw_text" />
-
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAvatar"
             android:layout_width="110dp"

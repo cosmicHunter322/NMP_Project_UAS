@@ -52,7 +52,6 @@ class ProfileFragment : Fragment() {
         txtLikedSongsCount = view.findViewById(R.id.txtLikedSongsCount)
         txtEmptyPlaylist = view.findViewById(R.id.txtEmptyPlaylistProfile)
 
-        val btnShareProfile = view.findViewById<ImageButton>(R.id.btnShareProfile)
         val btnSettings = view.findViewById<ImageButton>(R.id.btnSettings)
         val btnEditProfile = view.findViewById<Button>(R.id.btnEditProfile)
         val recPlaylists = view.findViewById<RecyclerView>(R.id.recProfilePlaylists)
@@ -77,16 +76,6 @@ class ProfileFragment : Fragment() {
 
         refreshStatsAndPlaylists()
         fetchProfileFromApi()
-
-        btnShareProfile.setOnClickListener {
-            val shareIntent = Intent(Intent.ACTION_SEND)
-            shareIntent.type = "text/plain"
-            shareIntent.putExtra(
-                Intent.EXTRA_TEXT,
-                "Dengarkan playlist milik $currentName di aplikasi SoundWave!"
-            )
-            startActivity(Intent.createChooser(shareIntent, "Bagikan Profil"))
-        }
 
         btnEditProfile.setOnClickListener { showEditProfileDialog() }
 
