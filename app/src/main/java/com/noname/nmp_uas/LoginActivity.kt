@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
@@ -17,6 +18,12 @@ import org.json.JSONObject
 class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPreferences = getSharedPreferences("SoundWavePrefs", MODE_PRIVATE)
+        val isDark = sharedPreferences.getBoolean("dark_mode", true)
+        AppCompatDelegate.setDefaultNightMode(
+            if (isDark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        )
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
@@ -24,7 +31,6 @@ class LoginActivity : AppCompatActivity() {
         val edtPassword = findViewById<EditText>(R.id.edtPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val txtRegister = findViewById<TextView>(R.id.txtRegister)
-        val sharedPreferences = getSharedPreferences("SoundWavePrefs", MODE_PRIVATE)
 
         btnLogin.setOnClickListener {
             val email = edtEmail.text.toString().trim()
@@ -43,7 +49,7 @@ class LoginActivity : AppCompatActivity() {
             }
 
             val q = Volley.newRequestQueue(this)
-            val url = "http://10.5.51.254/UAS_music/login.php"
+            val url = "${HomeData.BASE_URL}login.php"
 
             val stringRequest = object : StringRequest(
                 Request.Method.POST,

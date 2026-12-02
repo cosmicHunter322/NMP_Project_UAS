@@ -1,20 +1,26 @@
 package com.noname.nmp_uas
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
+import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.squareup.picasso.Picasso
 
 class NowPlayingActivity : AppCompatActivity() {
 
-    private lateinit var txtCover: TextView
+    private lateinit var imgCover: ImageView
     private lateinit var txtTitle: TextView
     private lateinit var txtArtist: TextView
-    private lateinit var txtLike: TextView
+    private lateinit var txtLikeBottom: TextView
+    private lateinit var btnAddToPlaylist: Button
     private lateinit var txtCurrentTime: TextView
     private lateinit var txtTotalTime: TextView
     private lateinit var seekBar: SeekBar
@@ -44,10 +50,11 @@ class NowPlayingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_now_playing)
 
-        txtCover = findViewById(R.id.txtPlayerCover)
+        imgCover = findViewById(R.id.imgPlayerCover)
         txtTitle = findViewById(R.id.txtPlayerTitle)
         txtArtist = findViewById(R.id.txtPlayerArtist)
-        txtLike = findViewById(R.id.txtPlayerLike)
+        txtLikeBottom = findViewById(R.id.txtPlayerLikeBottom)
+        btnAddToPlaylist = findViewById(R.id.btnAddToPlaylist)
         txtCurrentTime = findViewById(R.id.txtCurrentTime)
         txtTotalTime = findViewById(R.id.txtTotalTime)
         seekBar = findViewById(R.id.seekBarPlayer)
@@ -64,9 +71,7 @@ class NowPlayingActivity : AppCompatActivity() {
             bindSong(initialSong)
         }
 
-        btnClose.setOnClickListener {
-            finish()
-        }
+        btnClose.setOnClickListener { finish() }
 
         btnShare.setOnClickListener {
             val song = PlayerStore.currentSong ?: return@setOnClickListener
@@ -94,10 +99,15 @@ class NowPlayingActivity : AppCompatActivity() {
             if (next != null) bindSong(next)
         }
 
-        txtLike.setOnClickListener {
+        txtLikeBottom.setOnClickListener {
             val song = PlayerStore.currentSong ?: return@setOnClickListener
             val liked = LibraryStore.toggleLike(this, song.id)
             updateLikeIcon(liked)
+        }
+
+        btnAddToPlaylist.setOnClickListener {
+            val song = PlayerStore.currentSong ?: return@setOnClickListener
+            showAddToPlaylistDialog(this, song)
         }
 
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -115,9 +125,17 @@ class NowPlayingActivity : AppCompatActivity() {
     }
 
     private fun bindSong(song: Song) {
-        txtCover.setBackgroundColor(HomeData.coverColor(song.id))
+        val prefs = getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+        val showSongDetail = prefs.getBoolean("show_song_detail", true)
+
+        imgCover.setBackgroundColor(HomeData.coverColor(song.id))
+        if (song.imageUrl.isNotEmpty()) {
+            Picasso.get().load(song.imageUrl).into(imgCover)
+        }
+
         txtTitle.text = song.title
         txtArtist.text = "${song.artist} • ${song.albumTitle}"
+        txtArtist.visibility = if (showSongDetail) View.VISIBLE else View.GONE
         txtTotalTime.text = song.duration
 
         totalSeconds = parseDuration(song.duration)
@@ -135,8 +153,8 @@ class NowPlayingActivity : AppCompatActivity() {
     }
 
     private fun updateLikeIcon(liked: Boolean) {
-        txtLike.text = if (liked) "♥" else "♡"
-        txtLike.setTextColor(
+        txtLikeBottom.text = if (liked) "♥ Like" else "♡ Like"
+        txtLikeBottom.setTextColor(
             getColor(if (liked) R.color.green else R.color.sw_text)
         )
     }

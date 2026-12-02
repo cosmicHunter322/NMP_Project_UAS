@@ -41,7 +41,6 @@ class LibraryFragment : Fragment() {
 
         recLiked.layoutManager = LinearLayoutManager(requireContext())
         recLiked.isNestedScrollingEnabled = false
-        // Saat lagu di-unlike dari Library, daftar langsung diperbarui
         likedAdapter = SongRowAdapter(ArrayList()) { refresh() }
         recLiked.adapter = likedAdapter
 
@@ -107,7 +106,7 @@ class LibraryFragment : Fragment() {
         builder.show()
     }
 
-    // Konfirmasi hapus (Week 6 slide 45)
+
     private fun confirmDelete(playlist: UserPlaylist) {
         val builder = AlertDialog.Builder(requireContext())
         builder.setTitle("Alert")

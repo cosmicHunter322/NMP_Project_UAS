@@ -46,9 +46,9 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPlayerCover"
         android:layout_width="0dp"
-        android:layout_height="260dp"
+        android:layout_height="250dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="24dp"
         android:layout_marginEnd="16dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="8dp"
@@ -57,30 +57,26 @@
         app:layout_constraintTop_toBottomOf="@+id/btnClosePlayer"
         app:strokeWidth="0dp">
 
-        <TextView
-            android:id="@+id/txtPlayerCover"
+        <ImageView
+            android:id="@+id/imgPlayerCover"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#1DB954"
-            android:gravity="center"
-            android:text="♫"
-            android:textColor="#FFFFFF"
-            android:textSize="96sp" />
+            android:contentDescription="Player cover"
+            android:scaleType="centerCrop" />
     </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/txtPlayerTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginTop="24dp"
         android:ellipsize="end"
         android:maxLines="1"
         android:text="Song Title"
         android:textColor="@color/sw_text"
         android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/txtPlayerLike"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cardPlayerCover" />
 
@@ -89,35 +85,20 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:layout_marginEnd="12dp"
         android:ellipsize="end"
         android:maxLines="1"
         android:text="Artist • Album"
         android:textColor="@color/sw_text_secondary"
         android:textSize="14sp"
-        app:layout_constraintEnd_toStartOf="@+id/txtPlayerLike"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtPlayerTitle" />
-
-    <TextView
-        android:id="@+id/txtPlayerLike"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:text="♡"
-        android:textColor="@color/sw_text"
-        android:textSize="26sp"
-        app:layout_constraintBottom_toBottomOf="@+id/txtPlayerArtist"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/txtPlayerTitle" />
 
     <SeekBar
         android:id="@+id/seekBarPlayer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:max="100"
         android:progress="0"
         android:progressTint="#1DB954"
@@ -163,7 +144,7 @@
         android:id="@+id/cardPlayPause"
         android:layout_width="68dp"
         android:layout_height="68dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="24dp"
         app:cardBackgroundColor="#1DB954"
         app:cardCornerRadius="34dp"
         app:cardElevation="4dp"
@@ -194,5 +175,43 @@
         app:layout_constraintStart_toEndOf="@+id/cardPlayPause"
         app:layout_constraintTop_toTopOf="@+id/cardPlayPause"
         app:tint="@color/sw_text" />
+
+    <LinearLayout
+        android:id="@+id/layoutBottomActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cardPlayPause">
+
+        <TextView
+            android:id="@+id/txtPlayerLikeBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="16dp"
+            android:text="♡ Like"
+            android:textColor="@color/sw_text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnAddToPlaylist"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/sw_green"
+            android:text="+ Add to Playlist"
+            android:textAllCaps="false"
+            android:textColor="@color/sw_dark"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

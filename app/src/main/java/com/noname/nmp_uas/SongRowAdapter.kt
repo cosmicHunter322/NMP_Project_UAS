@@ -11,7 +11,8 @@ import com.squareup.picasso.Picasso
 
 class SongRowAdapter(
     private var songs: ArrayList<Song>,
-    private val onLikeChanged: (() -> Unit)? = null
+    private val onLikeChanged: (() -> Unit)? = null,
+    private val onSongLongClick: ((Song) -> Unit)? = null
 ) : RecyclerView.Adapter<SongRowAdapter.SongRowViewHolder>() {
 
     class SongRowViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -55,6 +56,15 @@ class SongRowAdapter(
             PlayerStore.play(song)
             val intent = Intent(context, NowPlayingActivity::class.java)
             context.startActivity(intent)
+        }
+
+        if (onSongLongClick != null) {
+            holder.itemView.setOnLongClickListener {
+                onSongLongClick.invoke(song)
+                true
+            }
+        } else {
+            holder.itemView.setOnLongClickListener(null)
         }
     }
 

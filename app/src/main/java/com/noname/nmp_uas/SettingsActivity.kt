@@ -101,6 +101,11 @@ class SettingsActivity : AppCompatActivity() {
                 .setTitle("Log Out")
                 .setMessage("Apakah Anda yakin ingin keluar dari akun?")
                 .setPositiveButton("Ya") { _, _ ->
+                    prefs.edit()
+                        .putBoolean("is_logged_in", false)
+                        .remove("user_id")
+                        .apply()
+
                     val intent = Intent(this, LoginActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)

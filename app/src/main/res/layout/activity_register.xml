@@ -6,13 +6,13 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="32dp"
-    android:background="#101010">
+    android:background="@color/sw_bg">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="♫"
-        android:textColor="#1DB954"
+        android:textColor="@color/sw_green"
         android:textSize="60sp"
         android:textStyle="bold"/>
 
@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="SoundWave"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/sw_text"
         android:textSize="30sp"
         android:textStyle="bold"
         android:layout_marginTop="8dp"/>
@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Create Account"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/sw_text"
         android:textSize="23sp"
         android:textStyle="bold"
         android:layout_marginTop="35dp"
@@ -40,64 +40,67 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:hint="Full Name"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAAAAA"
+        android:textColor="@color/sw_text"
+        android:textColorHint="@color/sw_text_secondary"
         android:inputType="textPersonName"
         android:singleLine="true"
-        android:backgroundTint="#1DB954"/>
+        android:backgroundTint="@color/sw_green"/>
 
     <EditText
         android:id="@+id/edtEmail"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:hint="Email Address"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAAAAA"
+        android:textColor="@color/sw_text"
+        android:textColorHint="@color/sw_text_secondary"
         android:inputType="textEmailAddress"
         android:singleLine="true"
         android:layout_marginTop="8dp"
-        android:backgroundTint="#1DB954"/>
+        android:backgroundTint="@color/sw_green"/>
 
     <EditText
         android:id="@+id/edtPassword"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:hint="Password"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAAAAA"
+        android:textColor="@color/sw_text"
+        android:textColorHint="@color/sw_text_secondary"
         android:inputType="textPassword"
         android:singleLine="true"
         android:layout_marginTop="8dp"
-        android:backgroundTint="#1DB954"/>
+        android:backgroundTint="@color/sw_green"/>
 
     <EditText
         android:id="@+id/edtConfirmPassword"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:hint="Confirm Password"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAAAAA"
+        android:textColor="@color/sw_text"
+        android:textColorHint="@color/sw_text_secondary"
         android:inputType="textPassword"
         android:singleLine="true"
         android:layout_marginTop="8dp"
-        android:backgroundTint="#1DB954"/>
+        android:backgroundTint="@color/sw_green"/>
 
     <Button
         android:id="@+id/btnRegister"
         android:layout_width="match_parent"
         android:layout_height="55dp"
         android:text="REGISTER"
-        android:textColor="#101010"
+        android:textColor="@color/sw_dark"
         android:textStyle="bold"
-        android:backgroundTint="#1DB954"
+        android:backgroundTint="@color/sw_green"
         android:layout_marginTop="25dp"/>
 
     <TextView
         android:id="@+id/txtBackLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center"
+        android:padding="8dp"
         android:text="Already have an account? Login"
-        android:textColor="#1DB954"
+        android:textColor="@color/sw_green"
         android:textSize="14sp"
         android:layout_marginTop="25dp"
         android:clickable="true"

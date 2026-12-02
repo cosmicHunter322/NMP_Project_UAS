@@ -1,10 +1,12 @@
 package com.noname.nmp_uas
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -16,6 +18,7 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class PlaylistDetailActivity : AppCompatActivity() {
@@ -27,7 +30,7 @@ class PlaylistDetailActivity : AppCompatActivity() {
         const val TYPE_ALBUM = "album"
     }
 
-    private lateinit var txtCover: TextView
+    private lateinit var imgCover: ImageView
     private lateinit var txtTitle: TextView
     private lateinit var txtSubtitle: TextView
     private lateinit var txtEmpty: TextView
@@ -42,7 +45,7 @@ class PlaylistDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playlist_detail)
 
-        txtCover = findViewById(R.id.txtDetailCover)
+        imgCover = findViewById(R.id.imgDetailCover)
         txtTitle = findViewById(R.id.txtDetailTitle)
         txtSubtitle = findViewById(R.id.txtDetailSubtitle)
         txtEmpty = findViewById(R.id.txtDetailEmpty)
@@ -56,12 +59,25 @@ class PlaylistDetailActivity : AppCompatActivity() {
 
         recSongs.layoutManager = LinearLayoutManager(this)
         recSongs.isNestedScrollingEnabled = false
-        songAdapter = SongRowAdapter(ArrayList())
+
+        val longClickCallback: ((Song) -> Unit)? = if (itemType == TYPE_PLAYLIST) {
+            { song -> confirmRemoveSong(song) }
+        } else {
+            null
+        }
+
+        songAdapter = SongRowAdapter(
+            songs = ArrayList(),
+            onLikeChanged = {
+                if (itemType == TYPE_PLAYLIST) {
+                    loadDetailData()
+                }
+            },
+            onSongLongClick = longClickCallback
+        )
         recSongs.adapter = songAdapter
 
-        btnBack.setOnClickListener {
-            finish()
-        }
+        btnBack.setOnClickListener { finish() }
 
         btnShare.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND)
@@ -86,8 +102,38 @@ class PlaylistDetailActivity : AppCompatActivity() {
                 .show()
         }
 
+        applyDetailVisibility()
         loadDetailData()
-        fetchPlaylistFromApi()
+        if (itemType == TYPE_ALBUM) {
+            fetchAlbumOrPlaylistFromApi()
+        }
+    }
+
+    private fun confirmRemoveSong(song: Song) {
+        AlertDialog.Builder(this)
+            .setTitle("Hapus Lagu")
+            .setMessage("Hapus \"${song.title}\" dari playlist \"$currentTitle\"?")
+            .setPositiveButton("Ya") { _, _ ->
+                if (LibraryStore.removeSongFromPlaylist(this, itemId, song.id)) {
+                    Toast.makeText(this, "\"${song.title}\" dihapus dari playlist", Toast.LENGTH_SHORT).show()
+                    loadDetailData()
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun applyDetailVisibility() {
+        val prefs = getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+        val showPlaylistDetail = prefs.getBoolean("show_playlist_detail", true)
+        txtSubtitle.visibility = if (showPlaylistDetail) View.VISIBLE else View.GONE
+    }
+
+    private fun loadCover(imageUrl: String, fallbackColor: Int) {
+        imgCover.setBackgroundColor(fallbackColor)
+        if (imageUrl.isNotEmpty()) {
+            Picasso.get().load(imageUrl).into(imgCover)
+        }
     }
 
     private fun loadDetailData() {
@@ -95,31 +141,38 @@ class PlaylistDetailActivity : AppCompatActivity() {
             btnDelete.visibility = View.GONE
             val album = HomeData.albums.firstOrNull { it.id == itemId }
             if (album != null) {
-                currentTitle = album.title
-                txtTitle.text = album.title
+                currentTitle = album.title.orEmpty()
+                txtTitle.text = currentTitle
                 val info = if (album.subtitle.isNotEmpty()) album.subtitle else "${album.songs.size} lagu"
                 txtSubtitle.text = "$info • ${album.songs.size} lagu"
-                txtCover.setBackgroundColor(HomeData.coverColor(album.id))
-                songAdapter.submit(album.songs)
-                txtEmpty.visibility = if (album.songs.isEmpty()) View.VISIBLE else View.GONE
+                loadCover(album.imageUrl, HomeData.coverColor(album.id))
+                val sorted = HomeData.sortedSongs(this, album.songs)
+                songAdapter.submit(sorted)
+                txtEmpty.visibility = if (sorted.isEmpty()) View.VISIBLE else View.GONE
+            } else {
+                txtTitle.text = "Album"
+                txtSubtitle.text = "0 lagu"
+                loadCover("", HomeData.coverColor(itemId))
+                songAdapter.submit(ArrayList())
+                txtEmpty.visibility = View.VISIBLE
             }
         } else {
             btnDelete.visibility = View.VISIBLE
             val playlist = LibraryStore.playlists(this).firstOrNull { it.id == itemId }
             if (playlist != null) {
                 currentTitle = playlist.name
-                val songs = LibraryStore.songsOf(playlist)
+                val songs = HomeData.sortedSongs(this, LibraryStore.songsOf(playlist))
                 txtTitle.text = playlist.name
-                txtSubtitle.text = "Playlist • ${songs.size} lagu"
-                txtCover.setBackgroundColor(HomeData.coverColor(playlist.id + 3))
+                txtSubtitle.text = "Playlist • ${songs.size} lagu (tekan lama lagu untuk hapus)"
+                val firstSongCover = songs.firstOrNull()?.imageUrl.orEmpty()
+                loadCover(firstSongCover, HomeData.coverColor(playlist.id + 3))
                 songAdapter.submit(songs)
                 txtEmpty.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
             }
         }
     }
 
-    private fun fetchPlaylistFromApi() {
-        if (itemType != TYPE_PLAYLIST) return
+    private fun fetchAlbumOrPlaylistFromApi() {
         val queue = Volley.newRequestQueue(this)
         val url = "${HomeData.BASE_URL}get_playlist.php"
 
@@ -127,27 +180,43 @@ class PlaylistDetailActivity : AppCompatActivity() {
             Request.Method.GET,
             url,
             { response ->
-                val json = JSONObject(response)
-                if (json.getString("result") == "SUCCESS") {
-                    val dataArray = json.getJSONArray("data")
-                    val gson = Gson()
-                    val sType = object : TypeToken<ArrayList<Song>>() {}.type
-                    for (i in 0 until dataArray.length()) {
-                        val obj = dataArray.getJSONObject(i)
-                        if (obj.getInt("id") == itemId) {
-                            currentTitle = obj.getString("title")
-                            txtTitle.text = currentTitle
-                            txtSubtitle.text = obj.getString("subtitle")
-                            val songsJson = obj.getJSONArray("songs").toString()
-                            val songs: ArrayList<Song> = gson.fromJson(songsJson, sType)
-                            songAdapter.submit(songs)
-                            txtEmpty.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
+                try {
+                    val json = JSONObject(response)
+                    if (json.optString("result") == "SUCCESS") {
+                        val dataArray = json.optJSONArray("data") ?: return@StringRequest
+                        val gson = Gson()
+                        val sType = object : TypeToken<ArrayList<Song>>() {}.type
+                        for (i in 0 until dataArray.length()) {
+                            val obj = dataArray.getJSONObject(i)
+                            if (obj.optInt("id", -1) == itemId) {
+                                currentTitle = obj.optString("title", "Album")
+                                txtTitle.text = currentTitle
+                                val subtitle = obj.optString("subtitle", "")
+                                val coverUrl = obj.optString("image_url", "")
+                                val songsJson = obj.optJSONArray("songs")?.toString() ?: "[]"
+                                val songs: ArrayList<Song> = HomeData.sortedSongs(
+                                    this,
+                                    gson.fromJson(songsJson, sType) ?: arrayListOf()
+                                )
+                                txtSubtitle.text = if (subtitle.isNotEmpty()) "$subtitle • ${songs.size} lagu" else "${songs.size} lagu"
+                                loadCover(coverUrl, HomeData.coverColor(itemId))
+                                songAdapter.submit(songs)
+                                txtEmpty.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
+                                break
+                            }
                         }
                     }
+                } catch (_: Exception) {
                 }
             },
             { }
         )
         queue.add(request)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyDetailVisibility()
+        loadDetailData()
     }
 }

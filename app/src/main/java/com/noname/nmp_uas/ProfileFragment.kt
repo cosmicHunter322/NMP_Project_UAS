@@ -9,17 +9,14 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class ProfileFragment : Fragment() {
@@ -28,13 +25,11 @@ class ProfileFragment : Fragment() {
     private lateinit var txtProfileHandle: TextView
     private lateinit var txtProfileBio: TextView
     private lateinit var txtPlaylistCount: TextView
-    private lateinit var txtFollowersCount: TextView
-    private lateinit var txtFollowingCount: TextView
+    private lateinit var txtLikedSongsCount: TextView
     private lateinit var txtEmptyPlaylist: TextView
-    private lateinit var imgAvatar: ImageView
     private lateinit var playlistAdapter: PlaylistAdapter
 
-    private val baseUrl = "http://10.5.51.254/UAS_music/"
+    private var userId = 1
     private var currentName = ""
     private var currentBio = ""
     private var currentEmail = ""
@@ -54,10 +49,8 @@ class ProfileFragment : Fragment() {
         txtProfileHandle = view.findViewById(R.id.txtProfileHandle)
         txtProfileBio = view.findViewById(R.id.txtProfileBio)
         txtPlaylistCount = view.findViewById(R.id.txtPlaylistCount)
-        txtFollowersCount = view.findViewById(R.id.txtFollowersCount)
-        txtFollowingCount = view.findViewById(R.id.txtFollowingCount)
+        txtLikedSongsCount = view.findViewById(R.id.txtLikedSongsCount)
         txtEmptyPlaylist = view.findViewById(R.id.txtEmptyPlaylistProfile)
-        imgAvatar = view.findViewById(R.id.imgAvatar)
 
         val btnShareProfile = view.findViewById<ImageButton>(R.id.btnShareProfile)
         val btnSettings = view.findViewById<ImageButton>(R.id.btnSettings)
@@ -65,11 +58,12 @@ class ProfileFragment : Fragment() {
         val recPlaylists = view.findViewById<RecyclerView>(R.id.recProfilePlaylists)
 
         val prefs = requireContext().getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+        userId = prefs.getInt("user_id", 1)
         currentName = prefs.getString("name", "SoundWave User") ?: "SoundWave User"
-        currentEmail = prefs.getString("email", "user@soundwave.com") ?: "user@soundwave.com"
+        currentBio = prefs.getString("bio", "Listening on SoundWave") ?: "Listening on SoundWave"
+        currentEmail = prefs.getString("email", "agus@gmail.com") ?: "agus@gmail.com"
 
-        txtProfileName.text = currentName
-        txtProfileHandle.text = "@${currentEmail.substringBefore("@")}"
+        bindProfileTexts()
 
         recPlaylists.layoutManager = LinearLayoutManager(requireContext())
         recPlaylists.isNestedScrollingEnabled = false
@@ -81,7 +75,7 @@ class ProfileFragment : Fragment() {
         }
         recPlaylists.adapter = playlistAdapter
 
-        loadLocalPlaylists()
+        refreshStatsAndPlaylists()
         fetchProfileFromApi()
 
         btnShareProfile.setOnClickListener {
@@ -94,59 +88,60 @@ class ProfileFragment : Fragment() {
             startActivity(Intent.createChooser(shareIntent, "Bagikan Profil"))
         }
 
-        btnEditProfile.setOnClickListener {
-            showEditProfileDialog()
-        }
+        btnEditProfile.setOnClickListener { showEditProfileDialog() }
 
         btnSettings.setOnClickListener {
-            val intent = Intent(requireContext(), SettingsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
     }
 
-    private fun loadLocalPlaylists() {
-        val playlists = LibraryStore.playlists(requireContext())
+    private fun bindProfileTexts() {
+        txtProfileName.text = currentName
+        txtProfileHandle.text = "@${currentEmail.substringBefore("@")}"
+        txtProfileBio.text = currentBio
+    }
+
+    private fun refreshStatsAndPlaylists() {
+        if (!isAdded) return
+        val ctx = requireContext()
+        val playlists = LibraryStore.playlists(ctx)
         playlistAdapter.submit(playlists)
         txtPlaylistCount.text = playlists.size.toString()
+        txtLikedSongsCount.text = LibraryStore.likedSongs(ctx).size.toString()
         txtEmptyPlaylist.visibility = if (playlists.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun fetchProfileFromApi() {
+        if (!isAdded) return
         val queue = Volley.newRequestQueue(requireContext())
-        val url = "${baseUrl}get_profile.php?email=$currentEmail"
+        val url = "${HomeData.BASE_URL}get_profile.php?id=$userId"
 
         val request = StringRequest(
-            Request.Method.GET,
+            com.android.volley.Request.Method.GET,
             url,
             { response ->
-                val json = JSONObject(response)
-                if (json.getString("result") == "SUCCESS") {
-                    val data = json.getJSONObject("data")
-                    currentName = data.getString("name")
-                    currentBio = data.getString("bio")
-                    val username = data.getString("username")
-                    val avatarUrl = data.getString("avatar_url")
-                    val followers = data.getInt("followers")
-                    val following = data.getInt("following")
+                if (!isAdded) return@StringRequest
+                try {
+                    val json = JSONObject(response)
+                    if (json.optString("result") == "SUCCESS") {
+                        val data = json.getJSONObject("data")
+                        currentName = data.optString("name", currentName)
+                        currentBio = data.optString("bio", currentBio)
+                        currentEmail = data.optString("email", currentEmail)
 
-                    txtProfileName.text = currentName
-                    txtProfileHandle.text = "@$username"
-                    txtProfileBio.text = currentBio
-                    txtFollowersCount.text = followers.toString()
-                    txtFollowingCount.text = following.toString()
+                        requireContext().getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+                            .edit()
+                            .putString("name", currentName)
+                            .putString("bio", currentBio)
+                            .putString("email", currentEmail)
+                            .apply()
 
-                    if (avatarUrl.isNotEmpty()) {
-                        Picasso.get()
-                            .load(avatarUrl)
-                            .placeholder(R.drawable.ic_person)
-                            .error(R.drawable.ic_person)
-                            .into(imgAvatar)
+                        bindProfileTexts()
                     }
+                } catch (_: Exception) {
                 }
             },
-            {
-                txtProfileBio.text = "Offline mode"
-            }
+            { }
         )
         queue.add(request)
     }
@@ -177,33 +172,42 @@ class ProfileFragment : Fragment() {
     }
 
     private fun updateProfileToApi(newName: String, newBio: String) {
-        val queue = Volley.newRequestQueue(requireContext())
-        val url = "${baseUrl}update_profile.php"
+        val ctx = requireContext()
+        val queue = Volley.newRequestQueue(ctx)
+        val url = "${HomeData.BASE_URL}update_profile.php"
 
         val request = object : StringRequest(
             Method.POST,
             url,
             { response ->
-                val json = JSONObject(response)
-                if (json.getString("result") == "SUCCESS") {
-                    currentName = newName
-                    currentBio = newBio
-                    txtProfileName.text = newName
-                    txtProfileBio.text = newBio
+                try {
+                    val json = JSONObject(response)
+                    if (json.optString("result") == "SUCCESS") {
+                        currentName = newName
+                        currentBio = newBio
+                        bindProfileTexts()
 
-                    val prefs = requireContext().getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
-                    prefs.edit().putString("name", newName).apply()
+                        ctx.getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+                            .edit()
+                            .putString("name", newName)
+                            .putString("bio", newBio)
+                            .apply()
 
-                    Toast.makeText(requireContext(), "Profil berhasil disimpan", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(ctx, "Profil berhasil disimpan ke database", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(ctx, json.optString("message", "Gagal menyimpan profil"), Toast.LENGTH_SHORT).show()
+                    }
+                } catch (_: Exception) {
+                    Toast.makeText(ctx, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             {
-                Toast.makeText(requireContext(), "Gagal terhubung ke server", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, "Gagal terhubung ke server", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["email"] = currentEmail
+                params["id"] = userId.toString()
                 params["name"] = newName
                 params["bio"] = newBio
                 return params
@@ -214,6 +218,6 @@ class ProfileFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        loadLocalPlaylists()
+        refreshStatsAndPlaylists()
     }
 }

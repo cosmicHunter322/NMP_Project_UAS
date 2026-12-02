@@ -32,28 +32,32 @@ object HomeData {
             Request.Method.GET,
             "${BASE_URL}get_song.php",
             { response ->
-                val json = JSONObject(response)
-                if (json.getString("result") == "SUCCESS") {
-                    val dataJson = json.getJSONArray("data").toString()
-                    val sType = object : TypeToken<ArrayList<Song>>() {}.type
-                    val parsedSongs: ArrayList<Song> = gson.fromJson(dataJson, sType)
-
-                    songsCache.clear()
-                    songsCache.addAll(parsedSongs)
+                try {
+                    val json = JSONObject(response)
+                    if (json.optString("result") == "SUCCESS") {
+                        val dataJson = json.optJSONArray("data")?.toString() ?: "[]"
+                        val sType = object : TypeToken<ArrayList<Song>>() {}.type
+                        val parsedSongs: ArrayList<Song> = gson.fromJson(dataJson, sType) ?: arrayListOf()
+                        songsCache.clear()
+                        songsCache.addAll(parsedSongs)
+                    }
+                } catch (_: Exception) {
                 }
 
                 val playlistRequest = StringRequest(
                     Request.Method.GET,
                     "${BASE_URL}get_playlist.php",
                     { pResponse ->
-                        val pJson = JSONObject(pResponse)
-                        if (pJson.getString("result") == "SUCCESS") {
-                            val pDataJson = pJson.getJSONArray("data").toString()
-                            val pType = object : TypeToken<ArrayList<Album>>() {}.type
-                            val parsedPlaylists: ArrayList<Album> = gson.fromJson(pDataJson, pType)
-
-                            albums.clear()
-                            albums.addAll(parsedPlaylists)
+                        try {
+                            val pJson = JSONObject(pResponse)
+                            if (pJson.optString("result") == "SUCCESS") {
+                                val pDataJson = pJson.optJSONArray("data")?.toString() ?: "[]"
+                                val pType = object : TypeToken<ArrayList<Album>>() {}.type
+                                val parsedPlaylists: ArrayList<Album> = gson.fromJson(pDataJson, pType) ?: arrayListOf()
+                                albums.clear()
+                                albums.addAll(parsedPlaylists)
+                            }
+                        } catch (_: Exception) {
                         }
                         onLoaded()
                     },
@@ -71,6 +75,16 @@ object HomeData {
         val result = ArrayList<Song>()
         albums.forEach { result.addAll(it.songs) }
         return result
+    }
+
+    fun sortedSongs(context: Context, source: List<Song> = allSongs()): ArrayList<Song> {
+        val prefs = context.getSharedPreferences("SoundWavePrefs", Context.MODE_PRIVATE)
+        val sortOrder = prefs.getInt("song_sort_order", 0)
+        return when (sortOrder) {
+            1 -> ArrayList(source.sortedBy { it.title.lowercase() })
+            2 -> ArrayList(source.sortedByDescending { if (LibraryStore.isLiked(context, it.id)) 1 else 0 })
+            else -> ArrayList(source)
+        }
     }
 
     fun songById(id: Int): Song? = allSongs().firstOrNull { it.id == id }
@@ -105,8 +119,10 @@ object HomeData {
 
     private fun dailyRandom() = Random(System.currentTimeMillis() / 86_400_000L)
 
-    fun recommendedSongs(limit: Int = 8): ArrayList<Song> =
-        ArrayList(allSongs().shuffled(dailyRandom()).take(limit))
+    fun recommendedSongs(context: Context, limit: Int = 8): ArrayList<Song> {
+        val picked = ArrayList(allSongs().shuffled(dailyRandom()).take(limit))
+        return HomeData.sortedSongs(context, picked)
+    }
 
     fun recommendedAlbums(limit: Int = 6): ArrayList<Album> =
         ArrayList(albums.shuffled(dailyRandom()).take(limit))

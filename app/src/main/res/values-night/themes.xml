@@ -1,8 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.NMP_UAS" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/green</item>
-        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="android:colorBackground">@color/sw_bg</item>
+        <item name="android:windowBackground">@color/sw_bg</item>
     </style>
 
     <style name="Theme.NMP_UAS" parent="Base.Theme.NMP_UAS" />

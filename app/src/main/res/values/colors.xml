@@ -5,10 +5,10 @@
     <color name="green">#1DB954</color>
     <color name="sw_green">#1DB954</color>
     <color name="sw_dark">#121212</color>
-    <color name="sw_bg">#101010</color>
-    <color name="sw_card">#1E1E1E</color>
-    <color name="sw_gray">#B3B3B3</color>
-    <color name="sw_text">#FFFFFF</color>
-    <color name="sw_text_secondary">#AAAAAA</color>
+    <color name="sw_bg">#FFFFFF</color>
+    <color name="sw_card">#F2F4F3</color>
+    <color name="sw_gray">#666666</color>
+    <color name="sw_text">#121212</color>
+    <color name="sw_text_secondary">#555555</color>
     <color name="sw_nav_tint">#1DB954</color>
 </resources>

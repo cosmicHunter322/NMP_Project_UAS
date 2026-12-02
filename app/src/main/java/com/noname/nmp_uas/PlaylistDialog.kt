@@ -4,7 +4,6 @@ import android.content.Context
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 
-// Dialog "Tambah ke playlist" (AlertDialog.Builder, Week 6 slide 41 & 45)
 fun showAddToPlaylistDialog(context: Context, song: Song) {
     val playlists = LibraryStore.playlists(context)
     if (playlists.isEmpty()) {
