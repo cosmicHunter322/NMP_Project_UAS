@@ -27,7 +27,7 @@ Jalankan perintah ini di terminal VS Code pada folder proyek
 
 # Clone repository
 git clone https://github.com/cosmicHunter322/NPM_Project_UAS.git
-cd NPM_Project_UAS
+cd NMP_Project_UAS
 
 
 #Tutorial Git Dasar
